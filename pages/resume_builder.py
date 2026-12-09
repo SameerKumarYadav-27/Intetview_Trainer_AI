@@ -33,6 +33,7 @@ def _generate_resume_pdf(resume_text: str) -> bytes:
     pdf.set_auto_page_break(auto=True, margin=15)
     pdf.add_page()
     pdf.set_font("Helvetica", size=11)
+    effective_width = pdf.w - pdf.l_margin - pdf.r_margin
 
     replacements = {
         "\u2022": "-",
@@ -43,21 +44,24 @@ def _generate_resume_pdf(resume_text: str) -> bytes:
         "\u201c": '"',
         "\u201d": '"',
     }
-    clean = resume_text
+    clean = resume_text or ""
     for bad, good in replacements.items():
         clean = clean.replace(bad, good)
     clean = clean.encode("latin-1", "replace").decode("latin-1")
 
     for line in clean.splitlines():
         stripped = line.strip()
+        pdf.set_x(pdf.l_margin)
         if not stripped:
             pdf.ln(4)
         elif stripped.startswith("#") or (stripped.isupper() and len(stripped) < 45):
-            pdf.set_font("Helvetica", style="B", size=13)
-            pdf.multi_cell(0, 7, stripped.lstrip("# ").strip())
-            pdf.set_font("Helvetica", size=11)
+            heading = stripped.lstrip("# ").strip()
+            if heading:
+                pdf.set_font("Helvetica", style="B", size=13)
+                pdf.multi_cell(effective_width, 7, heading)
+                pdf.set_font("Helvetica", size=11)
         else:
-            pdf.multi_cell(0, 6, stripped.replace("**", ""))
+            pdf.multi_cell(effective_width, 6, stripped.replace("**", ""))
 
     return bytes(pdf.output())
 
