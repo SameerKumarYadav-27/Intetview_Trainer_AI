@@ -15,6 +15,13 @@ try:
     load_dotenv()
 except ImportError:
     pass  # python-dotenv not installed; rely on environment variables directly
+try:
+    import streamlit as st
+    for _k, _v in st.secrets.items():
+        if isinstance(_v, str):
+            os.environ[_k] = _v
+except Exception:
+    pass
 
 logger = logging.getLogger(__name__)
 
