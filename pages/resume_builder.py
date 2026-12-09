@@ -8,7 +8,6 @@ Features: multi-section form, AI content generation, PDF export, template select
 import json
 import logging
 import streamlit as st
-from fpdf import FPDF
 
 import database as db
 from ui_components import (
@@ -26,44 +25,6 @@ SKILL_CATEGORIES = [
     "Databases", "Cloud & DevOps", "Tools & IDEs",
     "Soft Skills", "Certifications", "Languages",
 ]
-
-
-def _generate_resume_pdf(resume_text: str) -> bytes:
-    pdf = FPDF()
-    pdf.set_auto_page_break(auto=True, margin=15)
-    pdf.add_page()
-    pdf.set_font("Helvetica", size=11)
-    effective_width = pdf.w - pdf.l_margin - pdf.r_margin
-
-    replacements = {
-        "\u2022": "-",
-        "\u2013": "-",
-        "\u2014": "-",
-        "\u2018": "'",
-        "\u2019": "'",
-        "\u201c": '"',
-        "\u201d": '"',
-    }
-    clean = resume_text or ""
-    for bad, good in replacements.items():
-        clean = clean.replace(bad, good)
-    clean = clean.encode("latin-1", "replace").decode("latin-1")
-
-    for line in clean.splitlines():
-        stripped = line.strip()
-        pdf.set_x(pdf.l_margin)
-        if not stripped:
-            pdf.ln(4)
-        elif stripped.startswith("#") or (stripped.isupper() and len(stripped) < 45):
-            heading = stripped.lstrip("# ").strip()
-            if heading:
-                pdf.set_font("Helvetica", style="B", size=13)
-                pdf.multi_cell(effective_width, 7, heading)
-                pdf.set_font("Helvetica", size=11)
-        else:
-            pdf.multi_cell(effective_width, 6, stripped.replace("**", ""))
-
-    return bytes(pdf.output())
 
 
 def render_resume_builder(user: dict) -> None:
@@ -294,12 +255,17 @@ def _render_build_tab(user_id: int, user: dict) -> None:
         )
         ai_response_box(st.session_state.rb_enhanced)
 
-        st.download_button(
-            label="📄 Export as PDF",
-            data=_generate_resume_pdf(st.session_state.rb_enhanced),
-            file_name="resume.pdf",
-            mime="application/pdf",
-            key="rb_download_pdf",
+        st.markdown(
+            """
+            <div style="font-size:0.8rem; color:#64748b; margin-top:0.75rem; padding:0.5rem;
+                background:rgba(15,22,41,0.5); border-radius:6px; border-left:3px solid #475569;">
+                📋 To export as PDF: Copy the content above and paste it into a word processor
+                (Microsoft Word, Google Docs, LibreOffice), apply your chosen formatting, then
+                export/print to PDF. Full in-browser PDF generation requires the <code>weasyprint</code>
+                or <code>reportlab</code> library — see README.md for setup instructions.
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
 
         if st.button("🗑️ Clear AI Output", key="rb_clear_ai", type="secondary"):
