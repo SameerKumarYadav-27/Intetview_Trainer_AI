@@ -1,13 +1,13 @@
 """
 ui_components.py – Reusable Streamlit UI components for Interview Trainer AI.
 
-All CSS lives in ui_theme.py. This module handles:
-- inject_global_css()       : injects ui_theme + legacy compat shim
+All CSS lives in ui_theme.py + global design overrides here. This module handles:
+- inject_global_css()       : injects ui_theme + modern rounded UI & responsive alignment
 - render_sidebar()          : violet pill nav + status badge + st.logo()
 - page_header()             : native h1 + st.caption (no emoji clip)
 - section_title()           : sub-section heading
 - section_subtitle()        : muted caption
-- metric_card()             : glassmorphic KPI card
+- metric_card()             : equal-height glassmorphic KPI card
 - badge()                   : coloured inline badge
 - alert()                   : info/success/warning/error banners
 - section_divider()         : gradient divider line
@@ -33,12 +33,213 @@ _LOGO_PATH = os.path.join(_HERE, "assets", "logo.svg")
 
 
 # ──────────────────────────────────────────────────────────────────────────────
-# Theme injection
+# Theme & global polished alignment injection
 # ──────────────────────────────────────────────────────────────────────────────
 
 def inject_global_css() -> None:
-    """Inject the midnight-purple glassmorphic theme + legacy compat shim."""
+    """Inject the midnight-purple glassmorphic theme + unified rounded UI & responsive layout."""
     inject_theme()
+    st.markdown(
+        """<style>
+        /* ---- Global Container & Typography Alignment ---- */
+        html, body, [data-testid="stAppViewContainer"] {
+            overflow-x: hidden !important;
+        }
+        .block-container {
+            max-width: 1120px !important;
+            margin: 0 auto !important;
+            padding: 2.25rem 2rem 3rem !important;
+        }
+        [data-testid="stHorizontalBlock"] {
+            align-items: stretch !important;
+            gap: 1rem !important;
+        }
+
+        /* ---- Modern Glassmorphic Form & Auth Card (Replaces Sharp Rectangles) ---- */
+        [data-testid="stForm"] {
+            background: linear-gradient(160deg, rgba(28, 18, 52, 0.92), rgba(16, 10, 32, 0.96)) !important;
+            border: 1px solid rgba(167, 139, 250, 0.26) !important;
+            border-radius: 22px !important;
+            padding: 1.85rem 1.85rem 1.65rem !important;
+            box-shadow: 0 20px 50px rgba(6, 3, 18, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+            backdrop-filter: blur(18px) !important;
+        }
+
+        /* ---- Segmented Pill Tabs Across All Pages ---- */
+        [data-baseweb="tab-list"] {
+            background: rgba(20, 13, 38, 0.88) !important;
+            border: 1px solid rgba(167, 139, 250, 0.20) !important;
+            border-radius: 14px !important;
+            padding: 0.32rem !important;
+            gap: 0.35rem !important;
+            margin-bottom: 1.1rem !important;
+            width: fit-content !important;
+            max-width: 100% !important;
+        }
+        [data-baseweb="tab"] {
+            border-radius: 10px !important;
+            padding: 0.5rem 1.15rem !important;
+            font-weight: 600 !important;
+            font-size: 0.88rem !important;
+            color: #9D92BD !important;
+            background: transparent !important;
+            border: none !important;
+            transition: all 0.2s ease !important;
+        }
+        [data-baseweb="tab"]:hover {
+            color: #F3F0FF !important;
+            background: rgba(167, 139, 250, 0.12) !important;
+        }
+        [data-baseweb="tab"][aria-selected="true"] {
+            background: linear-gradient(135deg, #8B5CF6, #6D28D9) !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 4px 14px rgba(124, 58, 237, 0.42) !important;
+        }
+        [data-baseweb="tab-highlight"],
+        [data-baseweb="tab-border"] {
+            display: none !important;
+        }
+
+        /* ---- Rounded Inputs, Textareas & Selectboxes ---- */
+        [data-baseweb="input"],
+        [data-baseweb="base-input"],
+        [data-baseweb="textarea"],
+        [data-baseweb="select"] > div {
+            background-color: rgba(15, 10, 30, 0.85) !important;
+            border: 1px solid rgba(167, 139, 250, 0.22) !important;
+            border-radius: 12px !important;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+        }
+        [data-baseweb="input"]:focus-within,
+        [data-baseweb="base-input"]:focus-within,
+        [data-baseweb="textarea"]:focus-within,
+        [data-baseweb="select"] > div:focus-within {
+            border-color: #8B5CF6 !important;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22) !important;
+        }
+        .stTextInput label,
+        .stTextArea label,
+        .stSelectbox label,
+        .stNumberInput label {
+            font-size: 0.78rem !important;
+            font-weight: 600 !important;
+            letter-spacing: 0.04em !important;
+            color: #C4B5FD !important;
+            margin-bottom: 0.3rem !important;
+        }
+
+        /* ---- Unified Rounded Buttons Across All Sections ---- */
+        .stButton > button,
+        .stDownloadButton > button,
+        [data-testid="stFormSubmitButton"] > button {
+            border-radius: 12px !important;
+            font-weight: 600 !important;
+            letter-spacing: 0.01em !important;
+            padding: 0.6rem 1.25rem !important;
+            min-height: 2.65rem !important;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+        }
+        .stButton > button[kind="primary"],
+        [data-testid="stFormSubmitButton"] > button {
+            background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%) !important;
+            border: 1px solid rgba(196, 181, 253, 0.30) !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 6px 20px rgba(109, 40, 217, 0.38) !important;
+        }
+        .stButton > button[kind="primary"]:hover,
+        [data-testid="stFormSubmitButton"] > button:hover {
+            transform: translateY(-1px) !important;
+            box-shadow: 0 10px 26px rgba(124, 58, 237, 0.52) !important;
+        }
+        .stButton > button[kind="secondary"],
+        .stDownloadButton > button {
+            background: rgba(28, 19, 52, 0.80) !important;
+            border: 1px solid rgba(167, 139, 250, 0.24) !important;
+            color: #E9D5FF !important;
+        }
+        .stButton > button[kind="secondary"]:hover,
+        .stDownloadButton > button:hover {
+            border-color: rgba(167, 139, 250, 0.50) !important;
+            background: rgba(42, 28, 76, 0.90) !important;
+        }
+
+        /* ---- Expanders, Borders & AI Response Containers ---- */
+        [data-testid="stExpander"] {
+            background: rgba(22, 14, 42, 0.75) !important;
+            border: 1px solid rgba(167, 139, 250, 0.20) !important;
+            border-radius: 16px !important;
+            overflow: hidden !important;
+        }
+        [data-testid="stVerticalBlockBorderWrapper"] {
+            border-radius: 18px !important;
+            border-color: rgba(167, 139, 250, 0.20) !important;
+        }
+        .it-ai-response {
+            border-radius: 14px !important;
+            padding: 1.15rem 1.25rem !important;
+        }
+
+        /* ---- Mobile & Tablet Responsive Alignment ---- */
+        @media (max-width: 768px) {
+            .block-container {
+                padding: 2.75rem 0.9rem 2rem !important;
+                max-width: 100% !important;
+            }
+            [data-testid="stForm"] {
+                padding: 1.25rem 1rem 1.15rem !important;
+                border-radius: 18px !important;
+            }
+            h1 {
+                font-size: 1.35rem !important;
+                line-height: 1.25 !important;
+                word-wrap: break-word !important;
+            }
+            h2, h3 {
+                font-size: 1.08rem !important;
+            }
+            [data-testid="stHorizontalBlock"] {
+                flex-direction: column !important;
+                gap: 0.7rem !important;
+            }
+            [data-testid="column"] {
+                width: 100% !important;
+                flex: 1 1 100% !important;
+                min-width: 100% !important;
+            }
+            [data-baseweb="tab-list"] {
+                width: 100% !important;
+                overflow-x: auto !important;
+                flex-wrap: nowrap !important;
+                -webkit-overflow-scrolling: touch !important;
+                scrollbar-width: none !important;
+            }
+            [data-baseweb="tab-list"]::-webkit-scrollbar {
+                display: none !important;
+            }
+            [data-baseweb="tab"] {
+                flex: 1 0 auto !important;
+                text-align: center !important;
+                white-space: nowrap !important;
+                font-size: 0.82rem !important;
+                padding: 0.45rem 0.75rem !important;
+            }
+            .stButton > button,
+            .stDownloadButton > button,
+            [data-testid="stFormSubmitButton"] > button {
+                width: 100% !important;
+            }
+            .it-ai-response, pre, code {
+                max-width: 100% !important;
+                overflow-x: auto !important;
+                word-wrap: break-word !important;
+            }
+            section[data-testid="stSidebar"] {
+                max-width: 82vw !important;
+            }
+        }
+        </style>""",
+        unsafe_allow_html=True,
+    )
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -147,13 +348,13 @@ def page_header(title: str, subtitle: str = "", icon: str = "") -> None:
     full_title = f"{icon} {title}" if icon else title
     # Plain color heading — emoji colors render natively
     st.markdown(
-        f"<h1 style='font-size:1.75rem; font-weight:800; color:#F3F0FF; margin-bottom:0.1rem;'>{full_title}</h1>",
+        f"<h1 style='font-size:1.75rem; font-weight:800; color:#F3F0FF; margin-bottom:0.15rem;'>{full_title}</h1>",
         unsafe_allow_html=True,
     )
     if subtitle:
         st.caption(subtitle)
     st.markdown(
-        "<hr style='border:none; border-top:1px solid rgba(167,139,250,0.18); margin:0.4rem 0 1.1rem;'>",
+        "<hr style='border:none; border-top:1px solid rgba(167,139,250,0.18); margin:0.45rem 0 1.2rem;'>",
         unsafe_allow_html=True,
     )
 
@@ -161,7 +362,7 @@ def page_header(title: str, subtitle: str = "", icon: str = "") -> None:
 def section_title(text: str) -> None:
     """Sub-section heading rendered as native markdown."""
     st.markdown(
-        f"<p style='font-size:1.0rem; font-weight:700; color:#E9D5FF; margin:0.6rem 0 0.3rem;'>{text}</p>",
+        f"<p style='font-size:1.0rem; font-weight:700; color:#E9D5FF; margin:0.65rem 0 0.35rem;'>{text}</p>",
         unsafe_allow_html=True,
     )
 
@@ -180,11 +381,12 @@ def metric_card(label: str, value: str, delta: Optional[str] = None, icon: str =
         colour = "#10B981" if not delta.startswith("-") else "#EF4444"
         delta_html = f'<div style="font-size:0.72rem; color:{colour}; margin-top:4px; font-weight:600;">{delta}</div>'
     st.markdown(
-        f'<div style="background:rgba(22,14,42,0.82); border:1px solid rgba(167,139,250,0.20); '
-        f'border-radius:16px; padding:1.1rem 1rem; text-align:center; '
-        f'box-shadow:0 8px 32px rgba(10,5,24,0.45);">'
-        f'<div style="font-size:1.5rem; margin-bottom:0.3rem;">{icon}</div>'
-        f'<div style="font-size:1.75rem; font-weight:800; color:#A78BFA; line-height:1.1;">{value}</div>'
+        f'<div style="height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; '
+        f'background:linear-gradient(160deg, rgba(28,18,52,0.86), rgba(18,11,36,0.92)); '
+        f'border:1px solid rgba(167,139,250,0.22); border-radius:18px; padding:1.15rem 1rem; text-align:center; '
+        f'box-shadow:0 10px 30px rgba(10,5,24,0.45);">'
+        f'<div style="font-size:1.5rem; margin-bottom:0.35rem;">{icon}</div>'
+        f'<div style="font-size:1.75rem; font-weight:800; color:#A78BFA; line-height:1.15; margin-bottom:0.2rem;">{value}</div>'
         f'<div style="font-size:0.72rem; color:#9D92BD; font-weight:600; text-transform:uppercase; letter-spacing:0.06em;">{label}</div>'
         f'{delta_html}'
         f'</div>',
@@ -214,9 +416,9 @@ def alert(message: str, kind: str = "info") -> None:
     bc, bg, tc, emoji = cfg.get(kind, cfg["info"])
     st.markdown(
         f'<div style="background:{bg}; border:1px solid {bc}; border-left:4px solid {bc}; '
-        f'border-radius:10px; padding:0.7rem 1rem; color:{tc}; '
-        f'font-size:0.875rem; margin-bottom:0.6rem;">'
-        f'{emoji}&nbsp; {message}'
+        f'border-radius:12px; padding:0.75rem 1rem; color:{tc}; '
+        f'font-size:0.875rem; margin-bottom:0.65rem;">'
+        f'{emoji}  {message}'
         f'</div>',
         unsafe_allow_html=True,
     )
@@ -225,10 +427,10 @@ def alert(message: str, kind: str = "info") -> None:
 def section_divider(title: str = "") -> None:
     if title:
         st.markdown(
-            f'<div style="display:flex; align-items:center; gap:10px; margin:1.1rem 0 0.6rem;">'
-            f'<div style="flex:1; height:1px; background:linear-gradient(90deg,transparent,rgba(167,139,250,0.25),transparent);"></div>'
-            f'<div style="font-size:0.68rem; color:#5C5478; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; white-space:nowrap;">{title}</div>'
-            f'<div style="flex:1; height:1px; background:linear-gradient(90deg,rgba(167,139,250,0.25),transparent);"></div>'
+            f'<div style="display:flex; align-items:center; gap:10px; margin:1.25rem 0 0.7rem;">'
+            f'<div style="flex:1; height:1px; background:linear-gradient(90deg,transparent,rgba(167,139,250,0.28),transparent);"></div>'
+            f'<div style="font-size:0.68rem; color:#7C729C; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; white-space:nowrap;">{title}</div>'
+            f'<div style="flex:1; height:1px; background:linear-gradient(90deg,rgba(167,139,250,0.28),transparent);"></div>'
             f'</div>',
             unsafe_allow_html=True,
         )
@@ -243,8 +445,8 @@ def section_divider(title: str = "") -> None:
 def ai_not_configured_banner() -> None:
     st.markdown(
         '<div style="background:rgba(217,119,6,0.12); border:1px solid rgba(245,158,11,0.30); '
-        'border-left:4px solid #F59E0B; border-radius:12px; '
-        'padding:0.9rem 1.1rem; margin-bottom:0.75rem;">'
+        'border-left:4px solid #F59E0B; border-radius:14px; '
+        'padding:0.95rem 1.15rem; margin-bottom:0.85rem;">'
         '<div style="font-size:0.9rem; font-weight:700; color:#FCD34D; margin-bottom:0.35rem;">'
         '⚠️ IBM watsonx Orchestrate Not Configured'
         '</div>'
@@ -268,7 +470,7 @@ def score_gauge(score: float, label: str = "Score") -> None:
     color = "#10B981" if score >= 70 else "#F59E0B" if score >= 40 else "#EF4444"
     pct = score / 100
     st.markdown(
-        f'<div class="it-gauge-wrap">'
+        f'<div class="it-gauge-wrap" style="text-align:center; padding:0.5rem 0;">'
         f'<div style="width:110px; height:110px; border-radius:50%; '
         f'background:conic-gradient({color} 0% {pct*100:.0f}%, rgba(255,255,255,0.07) {pct*100:.0f}%); '
         f'display:flex; align-items:center; justify-content:center; '
@@ -278,7 +480,7 @@ def score_gauge(score: float, label: str = "Score") -> None:
         f'<div style="font-size:1.35rem; font-weight:800; color:{color};">{score:.0f}%</div>'
         f'</div>'
         f'</div>'
-        f'<div class="it-gauge-label">{label}</div>'
+        f'<div class="it-gauge-label" style="margin-top:0.5rem;">{label}</div>'
         f'</div>',
         unsafe_allow_html=True,
     )
@@ -326,10 +528,11 @@ def timeline_item(title: str, timestamp: str, icon: str = "📌") -> None:
 
 def empty_state(icon: str, title: str, description: str) -> None:
     st.markdown(
-        f'<div style="text-align:center; padding:2.5rem 1rem;">'
-        f'<div style="font-size:2.5rem; margin-bottom:0.6rem;">{icon}</div>'
-        f'<div style="font-size:0.95rem; font-weight:700; color:#9D92BD; margin-bottom:0.35rem;">{title}</div>'
-        f'<div style="font-size:0.82rem; color:#5C5478;">{description}</div>'
+        f'<div style="background:rgba(22,14,42,0.55); border:1px dashed rgba(167,139,250,0.22); '
+        f'border-radius:18px; text-align:center; padding:2.5rem 1.25rem; margin:0.5rem 0;">'
+        f'<div style="font-size:2.5rem; margin-bottom:0.65rem;">{icon}</div>'
+        f'<div style="font-size:0.98rem; font-weight:700; color:#C4B5FD; margin-bottom:0.35rem;">{title}</div>'
+        f'<div style="font-size:0.82rem; color:#7C729C; max-width:420px; margin:0 auto;">{description}</div>'
         f'</div>',
         unsafe_allow_html=True,
     )
