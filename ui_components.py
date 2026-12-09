@@ -112,10 +112,10 @@ def render_sidebar(current_page: str) -> str:
             dot_color, label_text = "#F59E0B", "watsonx Orchestrate • Not Connected"
 
         st.markdown(
-            f"""<div class="it-status-badge">
-                <div class="it-status-dot" style="background:{dot_color}; box-shadow:0 0 6px {dot_color};"></div>
-                {label_text}
-            </div>""",
+            f'<div class="it-status-badge">'
+            f'<div class="it-status-dot" style="background:{dot_color}; box-shadow:0 0 6px {dot_color};"></div>'
+            f'{label_text}'
+            f'</div>',
             unsafe_allow_html=True,
         )
 
@@ -123,11 +123,11 @@ def render_sidebar(current_page: str) -> str:
         if st.session_state.get("user"):
             user = st.session_state.user
             st.markdown(
-                f"""<div style="padding:0.65rem 0.75rem; background:rgba(22,14,42,0.70);
-                    border:1px solid rgba(167,139,250,0.18); border-radius:12px; margin-bottom:0.5rem;">
-                    <div style="font-size:0.8rem; color:#C4B5FD; font-weight:600;">👤 {user.get('full_name','User')}</div>
-                    <div style="font-size:0.68rem; color:#5C5478; margin-top:2px; word-break:break-all;">{user.get('email','')}</div>
-                </div>""",
+                f'<div style="padding:0.65rem 0.75rem; background:rgba(22,14,42,0.70); '
+                f'border:1px solid rgba(167,139,250,0.18); border-radius:12px; margin-bottom:0.5rem;">'
+                f'<div style="font-size:0.8rem; color:#C4B5FD; font-weight:600;">👤 {user.get("full_name", "User")}</div>'
+                f'<div style="font-size:0.68rem; color:#5C5478; margin-top:2px; word-break:break-all;">{user.get("email", "")}</div>'
+                f'</div>',
                 unsafe_allow_html=True,
             )
             if st.button("🚪  Sign Out", use_container_width=True, type="secondary", key="sidebar_signout"):
@@ -180,14 +180,14 @@ def metric_card(label: str, value: str, delta: Optional[str] = None, icon: str =
         colour = "#10B981" if not delta.startswith("-") else "#EF4444"
         delta_html = f'<div style="font-size:0.72rem; color:{colour}; margin-top:4px; font-weight:600;">{delta}</div>'
     st.markdown(
-        f"""<div style="background:rgba(22,14,42,0.82); border:1px solid rgba(167,139,250,0.20);
-            border-radius:16px; padding:1.1rem 1rem; text-align:center;
-            box-shadow:0 8px 32px rgba(10,5,24,0.45);">
-            <div style="font-size:1.5rem; margin-bottom:0.3rem;">{icon}</div>
-            <div style="font-size:1.75rem; font-weight:800; color:#A78BFA; line-height:1.1;">{value}</div>
-            <div style="font-size:0.72rem; color:#9D92BD; font-weight:600; text-transform:uppercase; letter-spacing:0.06em;">{label}</div>
-            {delta_html}
-        </div>""",
+        f'<div style="background:rgba(22,14,42,0.82); border:1px solid rgba(167,139,250,0.20); '
+        f'border-radius:16px; padding:1.1rem 1rem; text-align:center; '
+        f'box-shadow:0 8px 32px rgba(10,5,24,0.45);">'
+        f'<div style="font-size:1.5rem; margin-bottom:0.3rem;">{icon}</div>'
+        f'<div style="font-size:1.75rem; font-weight:800; color:#A78BFA; line-height:1.1;">{value}</div>'
+        f'<div style="font-size:0.72rem; color:#9D92BD; font-weight:600; text-transform:uppercase; letter-spacing:0.06em;">{label}</div>'
+        f'{delta_html}'
+        f'</div>',
         unsafe_allow_html=True,
     )
 
@@ -213,11 +213,11 @@ def alert(message: str, kind: str = "info") -> None:
     }
     bc, bg, tc, emoji = cfg.get(kind, cfg["info"])
     st.markdown(
-        f"""<div style="background:{bg}; border:1px solid {bc}; border-left:4px solid {bc};
-            border-radius:10px; padding:0.7rem 1rem; color:{tc};
-            font-size:0.875rem; margin-bottom:0.6rem;">
-            {emoji}&nbsp; {message}
-        </div>""",
+        f'<div style="background:{bg}; border:1px solid {bc}; border-left:4px solid {bc}; '
+        f'border-radius:10px; padding:0.7rem 1rem; color:{tc}; '
+        f'font-size:0.875rem; margin-bottom:0.6rem;">'
+        f'{emoji}&nbsp; {message}'
+        f'</div>',
         unsafe_allow_html=True,
     )
 
@@ -225,11 +225,11 @@ def alert(message: str, kind: str = "info") -> None:
 def section_divider(title: str = "") -> None:
     if title:
         st.markdown(
-            f"""<div style="display:flex; align-items:center; gap:10px; margin:1.1rem 0 0.6rem;">
-                <div style="flex:1; height:1px; background:linear-gradient(90deg,transparent,rgba(167,139,250,0.25),transparent);"></div>
-                <div style="font-size:0.68rem; color:#5C5478; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; white-space:nowrap;">{title}</div>
-                <div style="flex:1; height:1px; background:linear-gradient(90deg,rgba(167,139,250,0.25),transparent);"></div>
-            </div>""",
+            f'<div style="display:flex; align-items:center; gap:10px; margin:1.1rem 0 0.6rem;">'
+            f'<div style="flex:1; height:1px; background:linear-gradient(90deg,transparent,rgba(167,139,250,0.25),transparent);"></div>'
+            f'<div style="font-size:0.68rem; color:#5C5478; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; white-space:nowrap;">{title}</div>'
+            f'<div style="flex:1; height:1px; background:linear-gradient(90deg,rgba(167,139,250,0.25),transparent);"></div>'
+            f'</div>',
             unsafe_allow_html=True,
         )
     else:
@@ -242,19 +242,19 @@ def section_divider(title: str = "") -> None:
 
 def ai_not_configured_banner() -> None:
     st.markdown(
-        """<div style="background:rgba(217,119,6,0.12); border:1px solid rgba(245,158,11,0.30);
-            border-left:4px solid #F59E0B; border-radius:12px;
-            padding:0.9rem 1.1rem; margin-bottom:0.75rem;">
-            <div style="font-size:0.9rem; font-weight:700; color:#FCD34D; margin-bottom:0.35rem;">
-                ⚠️ IBM watsonx Orchestrate Not Configured
-            </div>
-            <div style="font-size:0.82rem; color:#FBB724; line-height:1.6;">
-                Set <code style="background:rgba(0,0,0,0.3); padding:1px 5px; border-radius:3px;">WATSONX_ORCHESTRATE_API_KEY</code>,
-                <code style="background:rgba(0,0,0,0.3); padding:1px 5px; border-radius:3px;">IBM_CLOUD_API_KEY</code>, and
-                <code style="background:rgba(0,0,0,0.3); padding:1px 5px; border-radius:3px;">IBM_CLOUD_PROJECT_ID</code>
-                in your <code>.env</code> file. See <strong>README.md</strong>.
-            </div>
-        </div>""",
+        '<div style="background:rgba(217,119,6,0.12); border:1px solid rgba(245,158,11,0.30); '
+        'border-left:4px solid #F59E0B; border-radius:12px; '
+        'padding:0.9rem 1.1rem; margin-bottom:0.75rem;">'
+        '<div style="font-size:0.9rem; font-weight:700; color:#FCD34D; margin-bottom:0.35rem;">'
+        '⚠️ IBM watsonx Orchestrate Not Configured'
+        '</div>'
+        '<div style="font-size:0.82rem; color:#FBB724; line-height:1.6;">'
+        'Set <code style="background:rgba(0,0,0,0.3); padding:1px 5px; border-radius:3px;">WATSONX_ORCHESTRATE_API_KEY</code>, '
+        '<code style="background:rgba(0,0,0,0.3); padding:1px 5px; border-radius:3px;">IBM_CLOUD_API_KEY</code>, and '
+        '<code style="background:rgba(0,0,0,0.3); padding:1px 5px; border-radius:3px;">IBM_CLOUD_PROJECT_ID</code> '
+        'in your <code>.env</code> file. See <strong>README.md</strong>.'
+        '</div>'
+        '</div>',
         unsafe_allow_html=True,
     )
 
@@ -268,18 +268,18 @@ def score_gauge(score: float, label: str = "Score") -> None:
     color = "#10B981" if score >= 70 else "#F59E0B" if score >= 40 else "#EF4444"
     pct = score / 100
     st.markdown(
-        f"""<div class="it-gauge-wrap">
-            <div style="width:110px; height:110px; border-radius:50%;
-                background:conic-gradient({color} 0% {pct*100:.0f}%, rgba(255,255,255,0.07) {pct*100:.0f}%);
-                display:flex; align-items:center; justify-content:center;
-                margin:0 auto; box-shadow:0 0 28px {color}44;">
-                <div style="width:84px; height:84px; border-radius:50%; background:#0E091C;
-                    display:flex; flex-direction:column; align-items:center; justify-content:center;">
-                    <div style="font-size:1.35rem; font-weight:800; color:{color};">{score:.0f}%</div>
-                </div>
-            </div>
-            <div class="it-gauge-label">{label}</div>
-        </div>""",
+        f'<div class="it-gauge-wrap">'
+        f'<div style="width:110px; height:110px; border-radius:50%; '
+        f'background:conic-gradient({color} 0% {pct*100:.0f}%, rgba(255,255,255,0.07) {pct*100:.0f}%); '
+        f'display:flex; align-items:center; justify-content:center; '
+        f'margin:0 auto; box-shadow:0 0 28px {color}44;">'
+        f'<div style="width:84px; height:84px; border-radius:50%; background:#0E091C; '
+        f'display:flex; flex-direction:column; align-items:center; justify-content:center;">'
+        f'<div style="font-size:1.35rem; font-weight:800; color:{color};">{score:.0f}%</div>'
+        f'</div>'
+        f'</div>'
+        f'<div class="it-gauge-label">{label}</div>'
+        f'</div>',
         unsafe_allow_html=True,
     )
 
@@ -309,13 +309,13 @@ def ai_response_box(text: str) -> None:
 
 def timeline_item(title: str, timestamp: str, icon: str = "📌") -> None:
     st.markdown(
-        f"""<div class="it-timeline-item">
-            <div class="it-timeline-dot"></div>
-            <div>
-                <div class="it-timeline-title">{icon} {title}</div>
-                <div class="it-timeline-time">{timestamp}</div>
-            </div>
-        </div>""",
+        f'<div class="it-timeline-item">'
+        f'<div class="it-timeline-dot"></div>'
+        f'<div>'
+        f'<div class="it-timeline-title">{icon} {title}</div>'
+        f'<div class="it-timeline-time">{timestamp}</div>'
+        f'</div>'
+        f'</div>',
         unsafe_allow_html=True,
     )
 
@@ -326,10 +326,10 @@ def timeline_item(title: str, timestamp: str, icon: str = "📌") -> None:
 
 def empty_state(icon: str, title: str, description: str) -> None:
     st.markdown(
-        f"""<div style="text-align:center; padding:2.5rem 1rem;">
-            <div style="font-size:2.5rem; margin-bottom:0.6rem;">{icon}</div>
-            <div style="font-size:0.95rem; font-weight:700; color:#9D92BD; margin-bottom:0.35rem;">{title}</div>
-            <div style="font-size:0.82rem; color:#5C5478;">{description}</div>
-        </div>""",
+        f'<div style="text-align:center; padding:2.5rem 1rem;">'
+        f'<div style="font-size:2.5rem; margin-bottom:0.6rem;">{icon}</div>'
+        f'<div style="font-size:0.95rem; font-weight:700; color:#9D92BD; margin-bottom:0.35rem;">{title}</div>'
+        f'<div style="font-size:0.82rem; color:#5C5478;">{description}</div>'
+        f'</div>',
         unsafe_allow_html=True,
     )
