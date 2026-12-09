@@ -1,8 +1,8 @@
 """
 ui_components.py – Reusable Streamlit UI components for Interview Trainer AI.
 
-All CSS lives in ui_theme.py + global design overrides here. This module handles:
-- inject_global_css()       : injects ui_theme + modern rounded UI & responsive alignment
+All CSS lives in ui_theme.py + high-specificity global overrides here. This module handles:
+- inject_global_css()       : injects ui_theme + universal rounded buttons, tabs & mobile layout
 - render_sidebar()          : violet pill nav + status badge + st.logo()
 - page_header()             : native h1 + st.caption (no emoji clip)
 - section_title()           : sub-section heading
@@ -33,30 +33,30 @@ _LOGO_PATH = os.path.join(_HERE, "assets", "logo.svg")
 
 
 # ──────────────────────────────────────────────────────────────────────────────
-# Theme & global polished alignment injection
+# Theme & global polished alignment injection (applies to ALL pages & sections)
 # ──────────────────────────────────────────────────────────────────────────────
 
 def inject_global_css() -> None:
-    """Inject the midnight-purple glassmorphic theme + unified rounded UI & responsive layout."""
+    """Inject the midnight-purple glassmorphic theme + universal button, tab & mobile overrides."""
     inject_theme()
     st.markdown(
         """<style>
         /* ---- Global Container & Typography Alignment ---- */
-        html, body, [data-testid="stAppViewContainer"] {
+        html, body, .stApp, [data-testid="stAppViewContainer"] {
             overflow-x: hidden !important;
         }
-        .block-container {
+        html body .stApp .block-container {
             max-width: 1120px !important;
             margin: 0 auto !important;
             padding: 2.25rem 2rem 3rem !important;
         }
-        [data-testid="stHorizontalBlock"] {
+        html body .stApp [data-testid="stHorizontalBlock"] {
             align-items: stretch !important;
             gap: 1rem !important;
         }
 
-        /* ---- Modern Glassmorphic Form & Auth Card (Replaces Sharp Rectangles) ---- */
-        [data-testid="stForm"] {
+        /* ---- Modern Glassmorphic Form & Auth Card (All Forms Across App) ---- */
+        html body .stApp [data-testid="stForm"] {
             background: linear-gradient(160deg, rgba(28, 18, 52, 0.92), rgba(16, 10, 32, 0.96)) !important;
             border: 1px solid rgba(167, 139, 250, 0.26) !important;
             border-radius: 22px !important;
@@ -65,62 +65,87 @@ def inject_global_css() -> None:
             backdrop-filter: blur(18px) !important;
         }
 
-        /* ---- Segmented Pill Tabs Across All Pages ---- */
-        [data-baseweb="tab-list"] {
-            background: rgba(20, 13, 38, 0.88) !important;
-            border: 1px solid rgba(167, 139, 250, 0.20) !important;
+        /* ---- Segmented Pill Tabs Across All Sections (Fixes Overlap & Sharp Edges) ---- */
+        html body .stApp [data-baseweb="tab-list"] {
+            display: flex !important;
+            align-items: center !important;
+            background: rgba(20, 13, 38, 0.92) !important;
+            border: 1px solid rgba(167, 139, 250, 0.22) !important;
             border-radius: 14px !important;
-            padding: 0.32rem !important;
-            gap: 0.35rem !important;
-            margin-bottom: 1.1rem !important;
+            padding: 0.35rem !important;
+            gap: 0.4rem !important;
+            margin-bottom: 1.15rem !important;
             width: fit-content !important;
             max-width: 100% !important;
         }
-        [data-baseweb="tab"] {
+        html body .stApp button[data-baseweb="tab"] {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 0.45rem !important;
             border-radius: 10px !important;
-            padding: 0.5rem 1.15rem !important;
+            padding: 0.55rem 1.15rem !important;
+            margin: 0 !important;
+            min-height: 2.4rem !important;
             font-weight: 600 !important;
             font-size: 0.88rem !important;
-            color: #9D92BD !important;
+            line-height: 1.25 !important;
+            letter-spacing: 0.01em !important;
+            color: #A69BC4 !important;
             background: transparent !important;
+            background-image: none !important;
             border: none !important;
+            box-shadow: none !important;
+            white-space: nowrap !important;
             transition: all 0.2s ease !important;
         }
-        [data-baseweb="tab"]:hover {
+        html body .stApp button[data-baseweb="tab"]::before,
+        html body .stApp button[data-baseweb="tab"]::after {
+            display: none !important;
+            content: none !important;
+        }
+        html body .stApp button[data-baseweb="tab"]:hover {
             color: #F3F0FF !important;
-            background: rgba(167, 139, 250, 0.12) !important;
+            background: rgba(167, 139, 250, 0.14) !important;
         }
-        [data-baseweb="tab"][aria-selected="true"] {
-            background: linear-gradient(135deg, #8B5CF6, #6D28D9) !important;
+        html body .stApp button[data-baseweb="tab"][aria-selected="true"] {
+            background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%) !important;
             color: #FFFFFF !important;
-            box-shadow: 0 4px 14px rgba(124, 58, 237, 0.42) !important;
+            box-shadow: 0 4px 14px rgba(124, 58, 237, 0.45) !important;
         }
-        [data-baseweb="tab-highlight"],
-        [data-baseweb="tab-border"] {
+        html body .stApp button[data-baseweb="tab"] p,
+        html body .stApp button[data-baseweb="tab"] span {
+            margin: 0 !important;
+            padding: 0 !important;
+            line-height: 1.25 !important;
+            white-space: nowrap !important;
+        }
+        html body .stApp [data-baseweb="tab-highlight"],
+        html body .stApp [data-baseweb="tab-border"] {
             display: none !important;
         }
 
-        /* ---- Rounded Inputs, Textareas & Selectboxes ---- */
-        [data-baseweb="input"],
-        [data-baseweb="base-input"],
-        [data-baseweb="textarea"],
-        [data-baseweb="select"] > div {
-            background-color: rgba(15, 10, 30, 0.85) !important;
-            border: 1px solid rgba(167, 139, 250, 0.22) !important;
+        /* ---- Rounded Inputs, Textareas & Selectboxes Across All Sections ---- */
+        html body .stApp [data-baseweb="input"],
+        html body .stApp [data-baseweb="base-input"],
+        html body .stApp [data-baseweb="textarea"],
+        html body .stApp [data-baseweb="select"] > div {
+            background-color: rgba(15, 10, 30, 0.88) !important;
+            border: 1px solid rgba(167, 139, 250, 0.24) !important;
             border-radius: 12px !important;
             transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
         }
-        [data-baseweb="input"]:focus-within,
-        [data-baseweb="base-input"]:focus-within,
-        [data-baseweb="textarea"]:focus-within,
-        [data-baseweb="select"] > div:focus-within {
+        html body .stApp [data-baseweb="input"]:focus-within,
+        html body .stApp [data-baseweb="base-input"]:focus-within,
+        html body .stApp [data-baseweb="textarea"]:focus-within,
+        html body .stApp [data-baseweb="select"] > div:focus-within {
             border-color: #8B5CF6 !important;
             box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22) !important;
         }
-        .stTextInput label,
-        .stTextArea label,
-        .stSelectbox label,
-        .stNumberInput label {
+        html body .stApp .stTextInput label,
+        html body .stApp .stTextArea label,
+        html body .stApp .stSelectbox label,
+        html body .stApp .stNumberInput label {
             font-size: 0.78rem !important;
             font-weight: 600 !important;
             letter-spacing: 0.04em !important;
@@ -128,112 +153,134 @@ def inject_global_css() -> None:
             margin-bottom: 0.3rem !important;
         }
 
-        /* ---- Unified Rounded Buttons Across All Sections ---- */
-        .stButton > button,
-        .stDownloadButton > button,
-        [data-testid="stFormSubmitButton"] > button {
-            border-radius: 12px !important;
+        /* ---- Universal Rounded Buttons Across ALL Pages, Forms & Sections ---- */
+        html body .stApp .stButton > button,
+        html body .stApp .stDownloadButton > button,
+        html body .stApp [data-testid="stFormSubmitButton"] > button,
+        html body .stApp [data-testid="baseButton-primary"],
+        html body .stApp [data-testid="baseButton-secondary"] {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 0.45rem !important;
+            border-radius: 14px !important;
             font-weight: 600 !important;
+            font-size: 0.9rem !important;
+            line-height: 1.25 !important;
             letter-spacing: 0.01em !important;
-            padding: 0.6rem 1.25rem !important;
-            min-height: 2.65rem !important;
-            transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+            padding: 0.62rem 1.3rem !important;
+            min-height: 2.7rem !important;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease !important;
         }
-        .stButton > button[kind="primary"],
-        [data-testid="stFormSubmitButton"] > button {
+        html body .stApp .stButton > button[kind="primary"],
+        html body .stApp [data-testid="stFormSubmitButton"] > button,
+        html body .stApp [data-testid="baseButton-primary"] {
             background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%) !important;
-            border: 1px solid rgba(196, 181, 253, 0.30) !important;
+            border: 1px solid rgba(196, 181, 253, 0.32) !important;
             color: #FFFFFF !important;
             box-shadow: 0 6px 20px rgba(109, 40, 217, 0.38) !important;
         }
-        .stButton > button[kind="primary"]:hover,
-        [data-testid="stFormSubmitButton"] > button:hover {
+        html body .stApp .stButton > button[kind="primary"]:hover,
+        html body .stApp [data-testid="stFormSubmitButton"] > button:hover,
+        html body .stApp [data-testid="baseButton-primary"]:hover {
             transform: translateY(-1px) !important;
             box-shadow: 0 10px 26px rgba(124, 58, 237, 0.52) !important;
         }
-        .stButton > button[kind="secondary"],
-        .stDownloadButton > button {
-            background: rgba(28, 19, 52, 0.80) !important;
-            border: 1px solid rgba(167, 139, 250, 0.24) !important;
+        html body .stApp .stButton > button[kind="secondary"],
+        html body .stApp .stDownloadButton > button,
+        html body .stApp [data-testid="baseButton-secondary"] {
+            background: rgba(28, 19, 52, 0.85) !important;
+            border: 1px solid rgba(167, 139, 250, 0.26) !important;
             color: #E9D5FF !important;
         }
-        .stButton > button[kind="secondary"]:hover,
-        .stDownloadButton > button:hover {
-            border-color: rgba(167, 139, 250, 0.50) !important;
-            background: rgba(42, 28, 76, 0.90) !important;
+        html body .stApp .stButton > button[kind="secondary"]:hover,
+        html body .stApp .stDownloadButton > button:hover,
+        html body .stApp [data-testid="baseButton-secondary"]:hover {
+            border-color: rgba(167, 139, 250, 0.55) !important;
+            background: rgba(44, 30, 80, 0.92) !important;
+        }
+
+        /* ---- Sidebar Navigation Pill Alignment ---- */
+        html body .stApp [data-testid="stSidebar"] .stButton > button {
+            justify-content: flex-start !important;
+            border-radius: 12px !important;
+            padding: 0.55rem 0.9rem !important;
+            min-height: 2.5rem !important;
+            margin-bottom: 0.15rem !important;
         }
 
         /* ---- Expanders, Borders & AI Response Containers ---- */
-        [data-testid="stExpander"] {
-            background: rgba(22, 14, 42, 0.75) !important;
-            border: 1px solid rgba(167, 139, 250, 0.20) !important;
+        html body .stApp [data-testid="stExpander"] {
+            background: rgba(22, 14, 42, 0.78) !important;
+            border: 1px solid rgba(167, 139, 250, 0.22) !important;
             border-radius: 16px !important;
             overflow: hidden !important;
         }
-        [data-testid="stVerticalBlockBorderWrapper"] {
+        html body .stApp [data-testid="stVerticalBlockBorderWrapper"] {
             border-radius: 18px !important;
-            border-color: rgba(167, 139, 250, 0.20) !important;
+            border-color: rgba(167, 139, 250, 0.22) !important;
         }
-        .it-ai-response {
+        html body .stApp .it-ai-response {
             border-radius: 14px !important;
             padding: 1.15rem 1.25rem !important;
         }
 
-        /* ---- Mobile & Tablet Responsive Alignment ---- */
+        /* ---- Mobile & Tablet Responsive Alignment (All Pages) ---- */
         @media (max-width: 768px) {
-            .block-container {
+            html body .stApp .block-container {
                 padding: 2.75rem 0.9rem 2rem !important;
                 max-width: 100% !important;
             }
-            [data-testid="stForm"] {
+            html body .stApp [data-testid="stForm"] {
                 padding: 1.25rem 1rem 1.15rem !important;
                 border-radius: 18px !important;
             }
-            h1 {
+            html body .stApp h1 {
                 font-size: 1.35rem !important;
                 line-height: 1.25 !important;
                 word-wrap: break-word !important;
             }
-            h2, h3 {
+            html body .stApp h2,
+            html body .stApp h3 {
                 font-size: 1.08rem !important;
             }
-            [data-testid="stHorizontalBlock"] {
+            html body .stApp [data-testid="stHorizontalBlock"] {
                 flex-direction: column !important;
                 gap: 0.7rem !important;
             }
-            [data-testid="column"] {
+            html body .stApp [data-testid="column"] {
                 width: 100% !important;
                 flex: 1 1 100% !important;
                 min-width: 100% !important;
             }
-            [data-baseweb="tab-list"] {
+            html body .stApp [data-baseweb="tab-list"] {
                 width: 100% !important;
                 overflow-x: auto !important;
                 flex-wrap: nowrap !important;
                 -webkit-overflow-scrolling: touch !important;
                 scrollbar-width: none !important;
             }
-            [data-baseweb="tab-list"]::-webkit-scrollbar {
+            html body .stApp [data-baseweb="tab-list"]::-webkit-scrollbar {
                 display: none !important;
             }
-            [data-baseweb="tab"] {
+            html body .stApp button[data-baseweb="tab"] {
                 flex: 1 0 auto !important;
-                text-align: center !important;
-                white-space: nowrap !important;
+                padding: 0.5rem 0.85rem !important;
                 font-size: 0.82rem !important;
-                padding: 0.45rem 0.75rem !important;
             }
-            .stButton > button,
-            .stDownloadButton > button,
-            [data-testid="stFormSubmitButton"] > button {
+            html body .stApp .stButton > button,
+            html body .stApp .stDownloadButton > button,
+            html body .stApp [data-testid="stFormSubmitButton"] > button {
                 width: 100% !important;
             }
-            .it-ai-response, pre, code {
+            html body .stApp .it-ai-response,
+            html body .stApp pre,
+            html body .stApp code {
                 max-width: 100% !important;
                 overflow-x: auto !important;
                 word-wrap: break-word !important;
             }
-            section[data-testid="stSidebar"] {
+            html body .stApp section[data-testid="stSidebar"] {
                 max-width: 82vw !important;
             }
         }
@@ -418,7 +465,7 @@ def alert(message: str, kind: str = "info") -> None:
         f'<div style="background:{bg}; border:1px solid {bc}; border-left:4px solid {bc}; '
         f'border-radius:12px; padding:0.75rem 1rem; color:{tc}; '
         f'font-size:0.875rem; margin-bottom:0.65rem;">'
-        f'{emoji}  {message}'
+        f'{emoji}&nbsp; {message}'
         f'</div>',
         unsafe_allow_html=True,
     )
