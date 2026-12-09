@@ -10,6 +10,23 @@ import logging
 import streamlit as st
 from fpdf import FPDF
 
+import database as db
+from ui_components import (
+    page_header, alert, section_divider,
+    ai_response_box, ai_not_configured_banner, empty_state, badge,
+)
+import watsonx_client as wxc
+
+logger = logging.getLogger(__name__)
+
+TEMPLATES = ["Professional Classic", "Modern Minimalist", "Creative Bold", "ATS Optimised"]
+
+SKILL_CATEGORIES = [
+    "Programming Languages", "Frameworks & Libraries",
+    "Databases", "Cloud & DevOps", "Tools & IDEs",
+    "Soft Skills", "Certifications", "Languages",
+]
+
 
 def _generate_resume_pdf(resume_text: str) -> bytes:
     pdf = FPDF()
@@ -43,22 +60,6 @@ def _generate_resume_pdf(resume_text: str) -> bytes:
             pdf.multi_cell(0, 6, stripped.replace("**", ""))
 
     return bytes(pdf.output())
-import database as db
-from ui_components import (
-    page_header, alert, section_divider,
-    ai_response_box, ai_not_configured_banner, empty_state, badge,
-)
-import watsonx_client as wxc
-
-logger = logging.getLogger(__name__)
-
-TEMPLATES = ["Professional Classic", "Modern Minimalist", "Creative Bold", "ATS Optimised"]
-
-SKILL_CATEGORIES = [
-    "Programming Languages", "Frameworks & Libraries",
-    "Databases", "Cloud & DevOps", "Tools & IDEs",
-    "Soft Skills", "Certifications", "Languages",
-]
 
 
 def render_resume_builder(user: dict) -> None:
@@ -289,13 +290,14 @@ def _render_build_tab(user_id: int, user: dict) -> None:
         )
         ai_response_box(st.session_state.rb_enhanced)
 
-       st.download_button(
-        label="📄 Export as PDF",
-        data=_generate_resume_pdf(st.session_state.rb_enhanced),
-        file_name="resume.pdf",
-        mime="application/pdf",
-        key="rb_download_pdf",
-    )
+        st.download_button(
+            label="📄 Export as PDF",
+            data=_generate_resume_pdf(st.session_state.rb_enhanced),
+            file_name="resume.pdf",
+            mime="application/pdf",
+            key="rb_download_pdf",
+        )
+
         if st.button("🗑️ Clear AI Output", key="rb_clear_ai", type="secondary"):
             del st.session_state["rb_enhanced"]
             st.rerun()
