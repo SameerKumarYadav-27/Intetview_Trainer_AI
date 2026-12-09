@@ -42,7 +42,7 @@ THEME_CSS = """
 }
 
 /* ═══════════════════════════════════════════════════════
-   HIDE STREAMLIT CHROME & PREVENT HORIZONTAL OVERFLOW
+   HIDE DEFAULT NAV & PREVENT HORIZONTAL OVERFLOW
 ═══════════════════════════════════════════════════════ */
 [data-testid="stSidebarNav"] { display: none !important; }
 #MainMenu, footer { visibility: hidden !important; }
@@ -65,19 +65,19 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
     color: var(--text-primary);
 }
 
-.stApp .block-container {
+.stMain .block-container {
     max-width: 1120px !important;
     margin: 0 auto !important;
     padding: 2.25rem 2rem 3rem !important;
 }
 
-.stApp [data-testid="stHorizontalBlock"] {
+.stMain [data-testid="stHorizontalBlock"] {
     align-items: stretch !important;
     gap: 1rem !important;
 }
 
 /* ═══════════════════════════════════════════════════════
-   SIDEBAR
+   SIDEBAR BASE
 ═══════════════════════════════════════════════════════ */
 [data-testid="stSidebar"] {
     background: var(--bg-sidebar) !important;
@@ -85,13 +85,69 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
 }
 [data-testid="stSidebar"] .stMarkdown,
 [data-testid="stSidebar"] p,
-[data-testid="stSidebar"] span { color: #A79EC2 !important; }
+[data-testid="stSidebar"] span { color: #B8AFD4 !important; }
 [data-testid="stSidebar"] hr { border-color: rgba(167,139,250,0.14); }
 
 /* ═══════════════════════════════════════════════════════
-   GLASSMORPHIC CARDS & FORMS — zero fixed height
+   SIDEBAR NAVIGATION BUTTONS & BOTTOM CARD SPACING
 ═══════════════════════════════════════════════════════ */
-[data-testid="stVerticalBlockBorderWrapper"] {
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+    gap: 0.45rem !important;
+}
+
+[data-testid="stSidebar"] .stButton > button {
+    width:           100% !important;
+    display:         flex !important;
+    align-items:     center !important;
+    justify-content: flex-start !important;
+    text-align:      left !important;
+    gap:             0.55rem !important;
+    padding:         0.58rem 0.95rem !important;
+    min-height:      2.5rem !important;
+    border-radius:   12px !important;
+    font-size:       0.88rem !important;
+    font-weight:     600 !important;
+    transition:      all 0.18s ease !important;
+}
+
+[data-testid="stSidebar"] .stButton > button[kind="primary"] {
+    background: linear-gradient(90deg, #7C3AED 0%, #6D28D9 100%) !important;
+    color:      #FFFFFF !important;
+    border:     1px solid rgba(196, 181, 253, 0.35) !important;
+    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.40) !important;
+}
+
+[data-testid="stSidebar"] .stButton > button[kind="secondary"] {
+    background: transparent !important;
+    color:      #B8AFD4 !important;
+    border:     1px solid transparent !important;
+    box-shadow: none !important;
+}
+
+[data-testid="stSidebar"] .stButton > button[kind="secondary"]:hover {
+    background: rgba(124, 58, 237, 0.16) !important;
+    color:      #F3F0FF !important;
+    border:     1px solid rgba(167, 139, 250, 0.24) !important;
+}
+
+[data-testid="stSidebar"] .stButton:last-of-type > button {
+    justify-content: center !important;
+    text-align:      center !important;
+    background:      rgba(28, 19, 52, 0.85) !important;
+    border:          1px solid rgba(167, 139, 250, 0.26) !important;
+    color:           #E9D5FF !important;
+}
+
+[data-testid="stSidebar"] .stButton:last-of-type > button:hover {
+    background:   rgba(239, 68, 68, 0.16) !important;
+    border-color: rgba(239, 68, 68, 0.45) !important;
+    color:        #FCA5A5 !important;
+}
+
+/* ═══════════════════════════════════════════════════════
+   GLASSMORPHIC CARDS & FORMS — single clean border
+═══════════════════════════════════════════════════════ */
+.stMain [data-testid="stVerticalBlockBorderWrapper"] {
     background:      var(--bg-card) !important;
     border:          1px solid var(--border-card) !important;
     border-radius:   var(--radius-card) !important;
@@ -99,7 +155,7 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
     backdrop-filter: blur(14px);
 }
 
-[data-testid="stForm"] {
+.stMain [data-testid="stForm"] {
     background:      linear-gradient(160deg, rgba(28, 18, 52, 0.92), rgba(16, 10, 32, 0.96)) !important;
     border:          1px solid rgba(167, 139, 250, 0.26) !important;
     border-radius:   22px !important;
@@ -109,13 +165,11 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
 }
 
 /* ═══════════════════════════════════════════════════════
-   UNIVERSAL ROUNDED BUTTONS (ALL PAGES, FORMS & DOWNLOADS)
+   UNIFIED ROUNDED BUTTONS (MAIN CONTENT ONLY)
 ═══════════════════════════════════════════════════════ */
-.stApp .stButton button,
-.stApp .stDownloadButton button,
-.stApp [data-testid="stFormSubmitButton"] button,
-.stApp [data-testid^="stBaseButton-"],
-.stApp [data-testid^="baseButton-"] {
+.stMain .stButton > button,
+.stMain .stDownloadButton > button,
+.stMain [data-testid="stFormSubmitButton"] > button {
     display:         inline-flex !important;
     align-items:     center !important;
     justify-content: center !important;
@@ -128,34 +182,28 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
     font-size:       0.9rem !important;
     line-height:     1.25 !important;
     padding:         0.62rem 1.35rem !important;
-    min-height:      2.75rem !important;
+    min-height:      2.7rem !important;
     transition:      all 0.2s ease !important;
     box-shadow:      0 4px 16px rgba(124, 58, 237, 0.34) !important;
 }
 
-.stApp .stButton button:hover,
-.stApp .stDownloadButton button:hover,
-.stApp [data-testid="stFormSubmitButton"] button:hover,
-.stApp [data-testid^="stBaseButton-"]:hover,
-.stApp [data-testid^="baseButton-"]:hover {
+.stMain .stButton > button:hover,
+.stMain .stDownloadButton > button:hover,
+.stMain [data-testid="stFormSubmitButton"] > button:hover {
     box-shadow: 0 8px 24px rgba(124, 58, 237, 0.55) !important;
     transform:  translateY(-1px) !important;
 }
 
-.stApp .stButton button[kind="secondary"],
-.stApp .stDownloadButton button,
-.stApp [data-testid="stBaseButton-secondary"],
-.stApp [data-testid="baseButton-secondary"] {
+.stMain .stButton > button[kind="secondary"],
+.stMain .stDownloadButton > button {
     background:    rgba(28, 19, 52, 0.85) !important;
     border:        1px solid rgba(167, 139, 250, 0.28) !important;
     color:         #E9D5FF !important;
     box-shadow:    none !important;
 }
 
-.stApp .stButton button[kind="secondary"]:hover,
-.stApp .stDownloadButton button:hover,
-.stApp [data-testid="stBaseButton-secondary"]:hover,
-.stApp [data-testid="baseButton-secondary"]:hover {
+.stMain .stButton > button[kind="secondary"]:hover,
+.stMain .stDownloadButton > button:hover {
     background:   rgba(124, 58, 237, 0.20) !important;
     border-color: rgba(167, 139, 250, 0.55) !important;
     color:        #FFFFFF !important;
@@ -165,21 +213,21 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
 /* ═══════════════════════════════════════════════════════
    INPUTS / SELECTBOX / TEXTAREA
 ═══════════════════════════════════════════════════════ */
-.stTextInput input,
-.stTextArea textarea,
-.stNumberInput input,
-div[data-baseweb="input"],
-div[data-baseweb="base-input"],
-div[data-baseweb="select"] > div {
+.stMain .stTextInput input,
+.stMain .stTextArea textarea,
+.stMain .stNumberInput input,
+.stMain div[data-baseweb="input"],
+.stMain div[data-baseweb="base-input"],
+.stMain div[data-baseweb="select"] > div {
     background:    var(--bg-input) !important;
     border:        1px solid var(--border-input) !important;
     border-radius: 12px !important;
     color:         var(--text-primary) !important;
 }
-.stTextInput input:focus,
-.stTextArea textarea:focus,
-div[data-baseweb="input"]:focus-within,
-div[data-baseweb="base-input"]:focus-within {
+.stMain .stTextInput input:focus,
+.stMain .stTextArea textarea:focus,
+.stMain div[data-baseweb="input"]:focus-within,
+.stMain div[data-baseweb="base-input"]:focus-within {
     border-color: var(--violet) !important;
     box-shadow:   0 0 0 3px rgba(124, 58, 237, 0.26) !important;
     outline:      none !important;
@@ -188,7 +236,7 @@ div[data-baseweb="base-input"]:focus-within {
 /* ═══════════════════════════════════════════════════════
    LABELS
 ═══════════════════════════════════════════════════════ */
-label, .stLabel {
+.stMain label, .stMain .stLabel {
     color:          var(--text-muted) !important;
     font-size:      0.78rem !important;
     font-weight:    600 !important;
@@ -197,7 +245,7 @@ label, .stLabel {
 }
 
 /* ═══════════════════════════════════════════════════════
-   HEADINGS — full-color emojis (remove clip/fill overrides)
+   HEADINGS — full-color emojis
 ═══════════════════════════════════════════════════════ */
 h1, h2, h3,
 [data-testid="stHeading"],
@@ -211,70 +259,94 @@ h1, h2, h3,
 }
 
 /* ═══════════════════════════════════════════════════════
-   SEGMENTED PILL TABS — clean spacing & rounded active pill
+   SEGMENTED PILL TABS
 ═══════════════════════════════════════════════════════ */
-.stApp .stTabs [data-baseweb="tab-list"],
-.stApp [data-baseweb="tab-list"] {
-    display:       flex !important;
+.stMain [data-baseweb="tab-list"] {
+    display:       inline-flex !important;
+    flex-wrap:     nowrap !important;
     align-items:   center !important;
     background:    rgba(20, 13, 38, 0.90) !important;
     border:        1px solid rgba(167, 139, 250, 0.22) !important;
     border-radius: 14px !important;
-    padding:       0.35rem !important;
-    gap:           0.4rem !important;
-    margin-bottom: 1.15rem !important;
-    width:         fit-content !important;
+    padding:       4px !important;
+    gap:           4px !important;
+    margin-bottom: 1.1rem !important;
     max-width:     100% !important;
-    overflow:      hidden !important;
 }
 
-.stApp .stTabs button[data-baseweb="tab"],
-.stApp button[data-baseweb="tab"],
-.stApp button[role="tab"] {
+.stMain button[data-baseweb="tab"] {
     display:         inline-flex !important;
     align-items:     center !important;
     justify-content: center !important;
-    gap:             0.45rem !important;
+    gap:             0.4rem !important;
     color:           #A79EC2 !important;
     background:      transparent !important;
     border:          none !important;
     border-radius:   10px !important;
-    padding:         0.55rem 1.2rem !important;
+    padding:         0.5rem 1.1rem !important;
     margin:          0 !important;
-    min-height:      2.45rem !important;
+    min-height:      2.35rem !important;
     font-weight:     600 !important;
-    font-size:       0.88rem !important;
+    font-size:       0.86rem !important;
     line-height:     1.3 !important;
     white-space:     nowrap !important;
     box-shadow:      none !important;
+    transform:       none !important;
     transition:      all 0.2s ease !important;
 }
 
-.stApp button[data-baseweb="tab"] p,
-.stApp button[data-baseweb="tab"] span,
-.stApp button[role="tab"] p,
-.stApp button[role="tab"] span {
+.stMain button[data-baseweb="tab"] p,
+.stMain button[data-baseweb="tab"] span {
     margin:      0 !important;
     padding:     0 !important;
     line-height: 1.3 !important;
     white-space: nowrap !important;
 }
 
-.stApp .stTabs button[aria-selected="true"],
-.stApp button[data-baseweb="tab"][aria-selected="true"],
-.stApp button[role="tab"][aria-selected="true"] {
-    background: linear-gradient(135deg, #7C3AED 0%, #6366F1 100%) !important;
-    color:      #FFFFFF !important;
-    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.45) !important;
+.stMain button[data-baseweb="tab"]:hover {
+    color:      #F3F0FF !important;
+    background: rgba(167, 139, 250, 0.14) !important;
 }
 
-.stApp [data-baseweb="tab-highlight"],
-.stApp [data-baseweb="tab-border"] {
+.stMain button[data-baseweb="tab"][aria-selected="true"] {
+    background: linear-gradient(135deg, #7C3AED 0%, #6366F1 100%) !important;
+    color:      #FFFFFF !important;
+    box-shadow: 0 3px 12px rgba(124, 58, 237, 0.42) !important;
+}
+
+.stMain [data-baseweb="tab-highlight"],
+.stMain [data-baseweb="tab-border"] {
     display: none !important;
 }
 
 /* ═══════════════════════════════════════════════════════
-   METRIC CARDS
+   FILE UPLOADER — single clean dropzone
+═══════════════════════════════════════════════════════ */
+[data-testid="stFileUploader"] {
+    border:     none !important;
+    background: transparent !important;
+    padding:    0 !important;
+}
+[data-testid="stFileUploaderDropzone"] {
+    background:    rgba(15, 10, 30, 0.72) !important;
+    border:        1.5px dashed rgba(167, 139, 250, 0.35) !important;
+    border-radius: 14px !important;
+    padding:       1.15rem 1.25rem !important;
+    transition:    border-color 0.2s ease, background 0.2s ease !important;
+}
+[data-testid="stFileUploaderDropzone"]:hover {
+    border-color: #8B5CF6 !important;
+    background:   rgba(124, 58, 237, 0.08) !important;
+}
+[data-testid="stFileUploaderDropzone"] button {
+    border-radius: 10px !important;
+    padding:       0.45rem 1rem !important;
+    min-height:    2.25rem !important;
+    font-size:     0.85rem !important;
+}
+
+/* ═══════════════════════════════════════════════════════
+   METRIC CARDS, EXPANDER & PROGRESS
 ═══════════════════════════════════════════════════════ */
 [data-testid="stMetric"] {
     background:    var(--bg-card) !important;
@@ -286,9 +358,6 @@ h1, h2, h3,
 [data-testid="stMetricLabel"] { color: var(--text-muted) !important; }
 [data-testid="stMetricDelta"] { font-size: 0.75rem !important; }
 
-/* ═══════════════════════════════════════════════════════
-   EXPANDER
-═══════════════════════════════════════════════════════ */
 [data-testid="stExpander"],
 .streamlit-expanderHeader {
     background:    rgba(22, 14, 42, 0.75) !important;
@@ -297,29 +366,15 @@ h1, h2, h3,
     color:         var(--text-primary) !important;
 }
 
-/* ═══════════════════════════════════════════════════════
-   PROGRESS BAR
-═══════════════════════════════════════════════════════ */
 .stProgress > div > div {
     background:    linear-gradient(90deg, #7C3AED, #EC4899) !important;
     border-radius: 6px;
 }
 
 /* ═══════════════════════════════════════════════════════
-   FILE UPLOADER
+   MARKDOWN TABLES
 ═══════════════════════════════════════════════════════ */
-[data-testid="stFileUploader"] {
-    border:        2px dashed rgba(124, 58, 237, 0.35) !important;
-    border-radius: var(--radius-card) !important;
-    background:    rgba(19, 12, 36, 0.50) !important;
-}
-
-/* ═══════════════════════════════════════════════════════
-   MARKDOWN TABLES — prevent horizontal clipping
-═══════════════════════════════════════════════════════ */
-[data-testid="stMarkdownContainer"] {
-    overflow-x: auto;
-}
+[data-testid="stMarkdownContainer"] { overflow-x: auto; }
 [data-testid="stMarkdownContainer"] table {
     width:           100%;
     table-layout:    fixed;
@@ -344,7 +399,7 @@ h1, h2, h3,
 }
 
 /* ═══════════════════════════════════════════════════════
-   AI RESPONSE CONTAINER — no fixed height
+   AI RESPONSE, BADGES & STATUS BADGE
 ═══════════════════════════════════════════════════════ */
 .it-ai-response {
     background:    rgba(22, 14, 42, 0.75);
@@ -357,9 +412,6 @@ h1, h2, h3,
     font-size:     0.9rem;
 }
 
-/* ═══════════════════════════════════════════════════════
-   BADGES
-═══════════════════════════════════════════════════════ */
 .it-badge {
     display:        inline-block;
     padding:        0.2rem 0.65rem;
@@ -375,43 +427,18 @@ h1, h2, h3,
 .it-badge-red    { background: rgba(239,68,68,0.20);  color: #FCA5A5; border: 1px solid rgba(239,68,68,0.30); }
 .it-badge-cyan   { background: rgba(34,211,238,0.15); color: #67E8F9; border: 1px solid rgba(34,211,238,0.30); }
 
-/* ═══════════════════════════════════════════════════════
-   SIDEBAR NAV PILLS
-═══════════════════════════════════════════════════════ */
-.it-nav-active > button {
-    background: linear-gradient(90deg, #7C3AED 0%, #6D28D9 100%) !important;
-    color:      #FFFFFF !important;
-    box-shadow: 0 0 12px rgba(124, 58, 237, 0.40) !important;
-    border:     none !important;
-    text-align: left !important;
-}
-.it-nav-inactive > button {
-    background: transparent !important;
-    color:      #A79EC2 !important;
-    border:     none !important;
-    box-shadow: none !important;
-    text-align: left !important;
-}
-.it-nav-inactive > button:hover {
-    background: rgba(124, 58, 237, 0.15) !important;
-    color:      #F3F0FF !important;
-}
-
-/* ═══════════════════════════════════════════════════════
-   STATUS BADGE (sidebar)
-═══════════════════════════════════════════════════════ */
 .it-status-badge {
     display:       flex;
     align-items:   center;
-    gap:           7px;
-    padding:       0.4rem 0.9rem;
-    border-radius: 20px;
+    gap:           8px;
+    padding:       0.5rem 0.9rem;
+    border-radius: 12px;
     background:    rgba(124, 58, 237, 0.15);
     border:        1px solid rgba(167, 139, 250, 0.25);
-    font-size:     0.72rem;
+    font-size:     0.74rem;
     font-weight:   600;
     color:         #C4B5FD;
-    margin-bottom: 0.6rem;
+    margin:        0.25rem 0 0.55rem 0;
 }
 .it-status-dot {
     width:         7px;
@@ -423,7 +450,7 @@ h1, h2, h3,
 }
 
 /* ═══════════════════════════════════════════════════════
-   TIMELINE
+   TIMELINE, SCROLLBAR, DIVIDER & GAUGE
 ═══════════════════════════════════════════════════════ */
 .it-timeline-item {
     display:       flex;
@@ -440,17 +467,11 @@ h1, h2, h3,
 .it-timeline-title { font-size: 0.85rem; color: #D8D0F0; font-weight: 500; }
 .it-timeline-time  { font-size: 0.72rem; color: #5C5478; }
 
-/* ═══════════════════════════════════════════════════════
-   SCROLLBAR
-═══════════════════════════════════════════════════════ */
 ::-webkit-scrollbar { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track { background: #0B0714; }
 ::-webkit-scrollbar-thumb { background: #7C3AED; border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: #9333EA; }
 
-/* ═══════════════════════════════════════════════════════
-   DIVIDER
-═══════════════════════════════════════════════════════ */
 .it-divider {
     height:     1px;
     background: linear-gradient(90deg, transparent, rgba(167,139,250,0.25), transparent);
@@ -458,9 +479,6 @@ h1, h2, h3,
     border:     none;
 }
 
-/* ═══════════════════════════════════════════════════════
-   SCORE GAUGE CONTAINER
-═══════════════════════════════════════════════════════ */
 .it-gauge-wrap { text-align: center; padding: 0.75rem 0; }
 .it-gauge-label {
     margin-top:     6px;
@@ -472,15 +490,7 @@ h1, h2, h3,
 }
 
 /* ═══════════════════════════════════════════════════════
-   COMPACT SIDEBAR SPACING
-═══════════════════════════════════════════════════════ */
-[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: 0.35rem !important; }
-[data-testid="stSidebar"] .stButton,
-[data-testid="stSidebar"] [data-testid="stElementContainer"] { margin-bottom: 0 !important; padding-bottom: 0 !important; }
-[data-testid="stSidebar"] .stButton > button { justify-content: flex-start !important; padding: 0.55rem 0.9rem !important; min-height: 2.4rem !important; }
-
-/* ═══════════════════════════════════════════════════════
-   CLICKABLE EXPANDERS (prevent pseudo-element blocking)
+   CLICKABLE EXPANDERS
 ═══════════════════════════════════════════════════════ */
 [data-testid="stExpander"]::before,
 [data-testid="stExpander"]::after,
@@ -490,14 +500,14 @@ h1, h2, h3,
 [data-testid="stExpanderDetails"] { max-height: none !important; overflow: visible !important; }
 
 /* ═══════════════════════════════════════════════════════
-   MOBILE & TABLET RESPONSIVE LAYOUT (ALL PAGES)
+   MOBILE & TABLET RESPONSIVE LAYOUT
 ═══════════════════════════════════════════════════════ */
 @media (max-width: 768px) {
-    .stApp .block-container {
+    .stMain .block-container {
         padding:   2.75rem 0.9rem 2rem !important;
         max-width: 100% !important;
     }
-    [data-testid="stForm"] {
+    .stMain [data-testid="stForm"] {
         padding:       1.25rem 1rem 1.15rem !important;
         border-radius: 18px !important;
     }
@@ -506,39 +516,33 @@ h1, h2, h3,
         line-height: 1.25 !important;
         word-wrap:   break-word !important;
     }
-    h2, h3 {
-        font-size: 1.08rem !important;
-    }
-    .stApp [data-testid="stHorizontalBlock"] {
+    h2, h3 { font-size: 1.08rem !important; }
+    .stMain [data-testid="stHorizontalBlock"] {
         flex-direction: column !important;
         gap:            0.7rem !important;
     }
-    .stApp [data-testid="column"] {
+    .stMain [data-testid="column"] {
         width:     100% !important;
         flex:      1 1 100% !important;
         min-width: 100% !important;
     }
-    .stApp [data-baseweb="tab-list"] {
+    .stMain [data-baseweb="tab-list"] {
+        display:                    flex !important;
         width:                      100% !important;
         overflow-x:                 auto !important;
         flex-wrap:                  nowrap !important;
         -webkit-overflow-scrolling: touch !important;
         scrollbar-width:            none !important;
     }
-    .stApp [data-baseweb="tab-list"]::-webkit-scrollbar {
-        display: none !important;
-    }
-    .stApp button[data-baseweb="tab"],
-    .stApp button[role="tab"] {
+    .stMain [data-baseweb="tab-list"]::-webkit-scrollbar { display: none !important; }
+    .stMain button[data-baseweb="tab"] {
         flex:      1 0 auto !important;
         padding:   0.5rem 0.85rem !important;
         font-size: 0.82rem !important;
     }
-    .stApp .stButton button,
-    .stApp .stDownloadButton button,
-    .stApp [data-testid="stFormSubmitButton"] button,
-    .stApp [data-testid^="stBaseButton-"],
-    .stApp [data-testid^="baseButton-"] {
+    .stMain .stButton > button,
+    .stMain .stDownloadButton > button,
+    .stMain [data-testid="stFormSubmitButton"] > button {
         width: 100% !important;
     }
     .it-ai-response, pre, code {
