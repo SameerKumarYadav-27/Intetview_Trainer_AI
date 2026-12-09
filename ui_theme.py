@@ -14,7 +14,7 @@ THEME_CSS = """
 :root {
     --bg-canvas:      #0B0714;
     --bg-surface:     #140D26;
-    --bg-card:        rgba(22, 14, 42, 0.82);
+    --bg-card:        rgba(22, 14, 42, 0.84);
     --bg-input:       #130C24;
     --bg-sidebar:     #0E091C;
 
@@ -22,8 +22,8 @@ THEME_CSS = """
     --violet-light:   #9333EA;
     --indigo:         #6366F1;
     --violet-muted:   rgba(124, 58, 237, 0.20);
-    --border-card:    rgba(167, 139, 250, 0.20);
-    --border-input:   rgba(167, 139, 250, 0.22);
+    --border-card:    rgba(167, 139, 250, 0.22);
+    --border-input:   rgba(167, 139, 250, 0.24);
     --border-sidebar: rgba(167, 139, 250, 0.14);
 
     --text-primary:   #F3F0FF;
@@ -36,29 +36,44 @@ THEME_CSS = """
     --cyan:           #22D3EE;
     --magenta:        #EC4899;
 
-    --radius-card:    16px;
-    --radius-btn:     12px;
-    --shadow-card:    0 8px 32px rgba(10, 5, 24, 0.45);
+    --radius-card:    18px;
+    --radius-btn:     14px;
+    --shadow-card:    0 10px 34px rgba(10, 5, 24, 0.48);
 }
 
 /* ═══════════════════════════════════════════════════════
-   HIDE STREAMLIT AUTO-GENERATED SIDEBAR PAGE LIST
+   HIDE STREAMLIT CHROME & PREVENT HORIZONTAL OVERFLOW
 ═══════════════════════════════════════════════════════ */
 [data-testid="stSidebarNav"] { display: none !important; }
 #MainMenu, footer { visibility: hidden !important; }
 
+html, body, .stApp, [data-testid="stAppViewContainer"] {
+    overflow-x: hidden !important;
+}
+
 /* ═══════════════════════════════════════════════════════
-   CANVAS BACKGROUND — deep obsidian-violet + ambient glow
+   CANVAS BACKGROUND & MAIN CONTAINER ALIGNMENT
 ═══════════════════════════════════════════════════════ */
 .stApp {
     background-color: var(--bg-canvas) !important;
     background-image: radial-gradient(
         circle at 50% 0%,
-        rgba(124, 58, 237, 0.22) 0%,
-        rgba(11, 7, 20, 0) 60%
+        rgba(124, 58, 237, 0.24) 0%,
+        rgba(11, 7, 20, 0) 62%
     ) !important;
-    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     color: var(--text-primary);
+}
+
+.stApp .block-container {
+    max-width: 1120px !important;
+    margin: 0 auto !important;
+    padding: 2.25rem 2rem 3rem !important;
+}
+
+.stApp [data-testid="stHorizontalBlock"] {
+    align-items: stretch !important;
+    gap: 1rem !important;
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -74,45 +89,77 @@ THEME_CSS = """
 [data-testid="stSidebar"] hr { border-color: rgba(167,139,250,0.14); }
 
 /* ═══════════════════════════════════════════════════════
-   GLASSMORPHIC CARDS — zero fixed height
+   GLASSMORPHIC CARDS & FORMS — zero fixed height
 ═══════════════════════════════════════════════════════ */
 [data-testid="stVerticalBlockBorderWrapper"] {
-    background:    var(--bg-card) !important;
-    border:        1px solid var(--border-card) !important;
-    border-radius: var(--radius-card) !important;
-    box-shadow:    var(--shadow-card) !important;
+    background:      var(--bg-card) !important;
+    border:          1px solid var(--border-card) !important;
+    border-radius:   var(--radius-card) !important;
+    box-shadow:      var(--shadow-card) !important;
     backdrop-filter: blur(14px);
-    /* NO height / min-height — cards hug content */
+}
+
+[data-testid="stForm"] {
+    background:      linear-gradient(160deg, rgba(28, 18, 52, 0.92), rgba(16, 10, 32, 0.96)) !important;
+    border:          1px solid rgba(167, 139, 250, 0.26) !important;
+    border-radius:   22px !important;
+    padding:         1.85rem 1.85rem 1.65rem !important;
+    box-shadow:      0 20px 50px rgba(6, 3, 18, 0.65) !important;
+    backdrop-filter: blur(18px);
 }
 
 /* ═══════════════════════════════════════════════════════
-   BUTTONS
+   UNIVERSAL ROUNDED BUTTONS (ALL PAGES, FORMS & DOWNLOADS)
 ═══════════════════════════════════════════════════════ */
-.stButton > button {
-    background:    linear-gradient(135deg, #7C3AED 0%, #9333EA 55%, #6366F1 100%) !important;
-    color:         #FFFFFF !important;
-    border:        none !important;
-    border-radius: var(--radius-btn) !important;
-    font-weight:   700 !important;
-    font-size:     0.875rem !important;
-    padding:       0.5rem 1.25rem !important;
-    transition:    all 0.2s ease !important;
-    box-shadow:    0 2px 10px rgba(124, 58, 237, 0.30) !important;
+.stApp .stButton button,
+.stApp .stDownloadButton button,
+.stApp [data-testid="stFormSubmitButton"] button,
+.stApp [data-testid^="stBaseButton-"],
+.stApp [data-testid^="baseButton-"] {
+    display:         inline-flex !important;
+    align-items:     center !important;
+    justify-content: center !important;
+    gap:             0.45rem !important;
+    background:      linear-gradient(135deg, #7C3AED 0%, #9333EA 55%, #6366F1 100%) !important;
+    color:           #FFFFFF !important;
+    border:          1px solid rgba(196, 181, 253, 0.28) !important;
+    border-radius:   var(--radius-btn) !important;
+    font-weight:     700 !important;
+    font-size:       0.9rem !important;
+    line-height:     1.25 !important;
+    padding:         0.62rem 1.35rem !important;
+    min-height:      2.75rem !important;
+    transition:      all 0.2s ease !important;
+    box-shadow:      0 4px 16px rgba(124, 58, 237, 0.34) !important;
 }
-.stButton > button:hover {
-    box-shadow: 0 0 18px rgba(124, 58, 237, 0.55) !important;
+
+.stApp .stButton button:hover,
+.stApp .stDownloadButton button:hover,
+.stApp [data-testid="stFormSubmitButton"] button:hover,
+.stApp [data-testid^="stBaseButton-"]:hover,
+.stApp [data-testid^="baseButton-"]:hover {
+    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.55) !important;
     transform:  translateY(-1px) !important;
 }
-.stButton > button[kind="secondary"] {
-    background:    transparent !important;
-    border:        1px solid rgba(124, 58, 237, 0.35) !important;
-    color:         #A79EC2 !important;
+
+.stApp .stButton button[kind="secondary"],
+.stApp .stDownloadButton button,
+.stApp [data-testid="stBaseButton-secondary"],
+.stApp [data-testid="baseButton-secondary"] {
+    background:    rgba(28, 19, 52, 0.85) !important;
+    border:        1px solid rgba(167, 139, 250, 0.28) !important;
+    color:         #E9D5FF !important;
     box-shadow:    none !important;
 }
-.stButton > button[kind="secondary"]:hover {
-    background: rgba(124, 58, 237, 0.15) !important;
-    color:      #F3F0FF !important;
-    box-shadow: none !important;
+
+.stApp .stButton button[kind="secondary"]:hover,
+.stApp .stDownloadButton button:hover,
+.stApp [data-testid="stBaseButton-secondary"]:hover,
+.stApp [data-testid="baseButton-secondary"]:hover {
+    background:   rgba(124, 58, 237, 0.20) !important;
+    border-color: rgba(167, 139, 250, 0.55) !important;
+    color:        #FFFFFF !important;
+    box-shadow:   none !important;
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -121,16 +168,20 @@ THEME_CSS = """
 .stTextInput input,
 .stTextArea textarea,
 .stNumberInput input,
+div[data-baseweb="input"],
+div[data-baseweb="base-input"],
 div[data-baseweb="select"] > div {
     background:    var(--bg-input) !important;
     border:        1px solid var(--border-input) !important;
-    border-radius: 10px !important;
+    border-radius: 12px !important;
     color:         var(--text-primary) !important;
 }
 .stTextInput input:focus,
-.stTextArea textarea:focus {
+.stTextArea textarea:focus,
+div[data-baseweb="input"]:focus-within,
+div[data-baseweb="base-input"]:focus-within {
     border-color: var(--violet) !important;
-    box-shadow:   0 0 0 2px rgba(124, 58, 237, 0.30) !important;
+    box-shadow:   0 0 0 3px rgba(124, 58, 237, 0.26) !important;
     outline:      none !important;
 }
 
@@ -151,31 +202,75 @@ label, .stLabel {
 h1, h2, h3,
 [data-testid="stHeading"],
 [data-testid="stHeading"] * {
-    color:                       var(--text-primary) !important;
-    -webkit-text-fill-color:     unset !important;
-    background-clip:             unset !important;
-    -webkit-background-clip:     unset !important;
-    background-image:            none !important;
-    filter:                      none !important;
+    color:                   var(--text-primary) !important;
+    -webkit-text-fill-color: unset !important;
+    background-clip:         unset !important;
+    -webkit-background-clip: unset !important;
+    background-image:        none !important;
+    filter:                  none !important;
 }
 
 /* ═══════════════════════════════════════════════════════
-   TABS
+   SEGMENTED PILL TABS — clean spacing & rounded active pill
 ═══════════════════════════════════════════════════════ */
-.stTabs [data-baseweb="tab-list"] {
-    background:    rgba(20, 13, 38, 0.60) !important;
-    border-radius: 12px;
-    padding:       4px;
-    gap:           4px;
+.stApp .stTabs [data-baseweb="tab-list"],
+.stApp [data-baseweb="tab-list"] {
+    display:       flex !important;
+    align-items:   center !important;
+    background:    rgba(20, 13, 38, 0.90) !important;
+    border:        1px solid rgba(167, 139, 250, 0.22) !important;
+    border-radius: 14px !important;
+    padding:       0.35rem !important;
+    gap:           0.4rem !important;
+    margin-bottom: 1.15rem !important;
+    width:         fit-content !important;
+    max-width:     100% !important;
+    overflow:      hidden !important;
 }
-.stTabs [data-baseweb="tab"] {
-    color:         #A79EC2 !important;
-    border-radius: 10px !important;
-    font-weight:   500 !important;
+
+.stApp .stTabs button[data-baseweb="tab"],
+.stApp button[data-baseweb="tab"],
+.stApp button[role="tab"] {
+    display:         inline-flex !important;
+    align-items:     center !important;
+    justify-content: center !important;
+    gap:             0.45rem !important;
+    color:           #A79EC2 !important;
+    background:      transparent !important;
+    border:          none !important;
+    border-radius:   10px !important;
+    padding:         0.55rem 1.2rem !important;
+    margin:          0 !important;
+    min-height:      2.45rem !important;
+    font-weight:     600 !important;
+    font-size:       0.88rem !important;
+    line-height:     1.3 !important;
+    white-space:     nowrap !important;
+    box-shadow:      none !important;
+    transition:      all 0.2s ease !important;
 }
-.stTabs [aria-selected="true"] {
-    background: linear-gradient(135deg, #7C3AED, #6366F1) !important;
+
+.stApp button[data-baseweb="tab"] p,
+.stApp button[data-baseweb="tab"] span,
+.stApp button[role="tab"] p,
+.stApp button[role="tab"] span {
+    margin:      0 !important;
+    padding:     0 !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+}
+
+.stApp .stTabs button[aria-selected="true"],
+.stApp button[data-baseweb="tab"][aria-selected="true"],
+.stApp button[role="tab"][aria-selected="true"] {
+    background: linear-gradient(135deg, #7C3AED 0%, #6366F1 100%) !important;
     color:      #FFFFFF !important;
+    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.45) !important;
+}
+
+.stApp [data-baseweb="tab-highlight"],
+.stApp [data-baseweb="tab-border"] {
+    display: none !important;
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -189,15 +284,16 @@ h1, h2, h3,
 }
 [data-testid="stMetricValue"] { color: #A78BFA !important; font-weight: 800 !important; }
 [data-testid="stMetricLabel"] { color: var(--text-muted) !important; }
-[data-testid="stMetricDelta"]  { font-size: 0.75rem !important; }
+[data-testid="stMetricDelta"] { font-size: 0.75rem !important; }
 
 /* ═══════════════════════════════════════════════════════
    EXPANDER
 ═══════════════════════════════════════════════════════ */
+[data-testid="stExpander"],
 .streamlit-expanderHeader {
-    background:    rgba(22, 14, 42, 0.60) !important;
+    background:    rgba(22, 14, 42, 0.75) !important;
     border:        1px solid var(--border-card) !important;
-    border-radius: 10px !important;
+    border-radius: 14px !important;
     color:         var(--text-primary) !important;
 }
 
@@ -205,8 +301,8 @@ h1, h2, h3,
    PROGRESS BAR
 ═══════════════════════════════════════════════════════ */
 .stProgress > div > div {
-    background: linear-gradient(90deg, #7C3AED, #EC4899) !important;
-    border-radius: 4px;
+    background:    linear-gradient(90deg, #7C3AED, #EC4899) !important;
+    border-radius: 6px;
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -225,11 +321,11 @@ h1, h2, h3,
     overflow-x: auto;
 }
 [data-testid="stMarkdownContainer"] table {
-    width:        100%;
-    table-layout: fixed;
-    word-wrap:    break-word;
+    width:           100%;
+    table-layout:    fixed;
+    word-wrap:       break-word;
     border-collapse: collapse;
-    font-size:    0.85rem;
+    font-size:       0.85rem;
 }
 [data-testid="stMarkdownContainer"] th {
     background: rgba(124, 58, 237, 0.20);
@@ -238,9 +334,9 @@ h1, h2, h3,
     text-align: left;
 }
 [data-testid="stMarkdownContainer"] td {
-    padding:       0.45rem 0.75rem;
-    border-bottom: 1px solid rgba(167, 139, 250, 0.10);
-    color:         #D8D0F0;
+    padding:        0.45rem 0.75rem;
+    border-bottom:  1px solid rgba(167, 139, 250, 0.10);
+    color:          #D8D0F0;
     vertical-align: top;
 }
 [data-testid="stMarkdownContainer"] tr:hover td {
@@ -251,15 +347,14 @@ h1, h2, h3,
    AI RESPONSE CONTAINER — no fixed height
 ═══════════════════════════════════════════════════════ */
 .it-ai-response {
-    background:   rgba(22, 14, 42, 0.70);
-    border:       1px solid rgba(167, 139, 250, 0.20);
-    border-left:  3px solid #7C3AED;
-    border-radius: 0 12px 12px 0;
-    padding:      1rem 1.25rem;
-    color:        #D8D0F0;
-    line-height:  1.80;
-    font-size:    0.9rem;
-    /* NO height / min-height */
+    background:    rgba(22, 14, 42, 0.75);
+    border:        1px solid rgba(167, 139, 250, 0.22);
+    border-left:   3px solid #7C3AED;
+    border-radius: 14px;
+    padding:       1.1rem 1.25rem;
+    color:         #D8D0F0;
+    line-height:   1.80;
+    font-size:     0.9rem;
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -291,11 +386,11 @@ h1, h2, h3,
     text-align: left !important;
 }
 .it-nav-inactive > button {
-    background:    transparent !important;
-    color:         #A79EC2 !important;
-    border:        none !important;
-    box-shadow:    none !important;
-    text-align:    left !important;
+    background: transparent !important;
+    color:      #A79EC2 !important;
+    border:     none !important;
+    box-shadow: none !important;
+    text-align: left !important;
 }
 .it-nav-inactive > button:hover {
     background: rgba(124, 58, 237, 0.15) !important;
@@ -306,17 +401,17 @@ h1, h2, h3,
    STATUS BADGE (sidebar)
 ═══════════════════════════════════════════════════════ */
 .it-status-badge {
-    display:        flex;
-    align-items:    center;
-    gap:            7px;
-    padding:        0.4rem 0.9rem;
-    border-radius:  20px;
-    background:     rgba(124, 58, 237, 0.15);
-    border:         1px solid rgba(167, 139, 250, 0.25);
-    font-size:      0.72rem;
-    font-weight:    600;
-    color:          #C4B5FD;
-    margin-bottom:  0.6rem;
+    display:       flex;
+    align-items:   center;
+    gap:           7px;
+    padding:       0.4rem 0.9rem;
+    border-radius: 20px;
+    background:    rgba(124, 58, 237, 0.15);
+    border:        1px solid rgba(167, 139, 250, 0.25);
+    font-size:     0.72rem;
+    font-weight:   600;
+    color:         #C4B5FD;
+    margin-bottom: 0.6rem;
 }
 .it-status-dot {
     width:         7px;
@@ -375,6 +470,7 @@ h1, h2, h3,
     letter-spacing: 0.08em;
     font-weight:    600;
 }
+
 /* ═══════════════════════════════════════════════════════
    COMPACT SIDEBAR SPACING
 ═══════════════════════════════════════════════════════ */
@@ -392,6 +488,68 @@ h1, h2, h3,
 [data-testid="stVerticalBlockBorderWrapper"]::after { pointer-events: none !important; }
 [data-testid="stExpander"] summary { pointer-events: auto !important; cursor: pointer !important; position: relative; z-index: 2; }
 [data-testid="stExpanderDetails"] { max-height: none !important; overflow: visible !important; }
+
+/* ═══════════════════════════════════════════════════════
+   MOBILE & TABLET RESPONSIVE LAYOUT (ALL PAGES)
+═══════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+    .stApp .block-container {
+        padding:   2.75rem 0.9rem 2rem !important;
+        max-width: 100% !important;
+    }
+    [data-testid="stForm"] {
+        padding:       1.25rem 1rem 1.15rem !important;
+        border-radius: 18px !important;
+    }
+    h1 {
+        font-size:   1.35rem !important;
+        line-height: 1.25 !important;
+        word-wrap:   break-word !important;
+    }
+    h2, h3 {
+        font-size: 1.08rem !important;
+    }
+    .stApp [data-testid="stHorizontalBlock"] {
+        flex-direction: column !important;
+        gap:            0.7rem !important;
+    }
+    .stApp [data-testid="column"] {
+        width:     100% !important;
+        flex:      1 1 100% !important;
+        min-width: 100% !important;
+    }
+    .stApp [data-baseweb="tab-list"] {
+        width:                      100% !important;
+        overflow-x:                 auto !important;
+        flex-wrap:                  nowrap !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width:            none !important;
+    }
+    .stApp [data-baseweb="tab-list"]::-webkit-scrollbar {
+        display: none !important;
+    }
+    .stApp button[data-baseweb="tab"],
+    .stApp button[role="tab"] {
+        flex:      1 0 auto !important;
+        padding:   0.5rem 0.85rem !important;
+        font-size: 0.82rem !important;
+    }
+    .stApp .stButton button,
+    .stApp .stDownloadButton button,
+    .stApp [data-testid="stFormSubmitButton"] button,
+    .stApp [data-testid^="stBaseButton-"],
+    .stApp [data-testid^="baseButton-"] {
+        width: 100% !important;
+    }
+    .it-ai-response, pre, code {
+        max-width:  100% !important;
+        overflow-x: auto !important;
+        word-wrap:  break-word !important;
+    }
+    section[data-testid="stSidebar"] {
+        max-width: 82vw !important;
+    }
+}
 </style>
 """
 
