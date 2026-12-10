@@ -258,3 +258,10 @@ By default, `interview_trainer.db` is created in the directory where `streamlit 
 ## Licence
 
 MIT Licence — see `LICENCE` for details.
+
+
+## Streamlit.app link
+https://interview-trainer-ai.streamlit.app/
+
+AUTHOR 
+SAMEER KUMAR YADAV
